@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog de naturaleza con skeleton loaders, optimistic UI y estados de carga optimizados. Micro-prototipo PE-2.2">
+    <meta name="theme-color" content="#2d6a4f">
+    <meta name="author" content="PE-2.2 Micro-prototipo">
+    <title>NatureBlog - Blog de Naturaleza</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🌿 NatureBlog</h1>
+                <p class="tagline">Explorando la belleza del mundo natural</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Articles Section -->
+            <section class="articles-section">
+                <div class="section-header">
+                    <h2>Artículos Recientes</h2>
+                </div>
+
+                <!-- Skeleton Loaders Container -->
+                <div id="skeletonContainer" class="articles-grid" style="display: none;">
+                    <div class="skeleton-card">
+                        <div class="skeleton-image shimmer"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-title shimmer"></div>
+                            <div class="skeleton-text shimmer"></div>
+                            <div class="skeleton-text shimmer short"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-image shimmer"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-title shimmer"></div>
+                            <div class="skeleton-text shimmer"></div>
+                            <div class="skeleton-text shimmer short"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-image shimmer"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-title shimmer"></div>
+                            <div class="skeleton-text shimmer"></div>
+                            <div class="skeleton-text shimmer short"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Articles Container -->
+                <div id="articlesContainer" class="articles-grid"></div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-icon">🌱</div>
+                    <h3>No hay artículos todavía</h3>
+                    <p>¡Comienza tu viaje por la naturaleza! Carga los artículos para descubrir historias increíbles sobre la fauna y flora del planeta.</p>
+                    <button class="btn btn-primary" id="loadFromEmptyBtn">Descubrir Artículos</button>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="error-state" style="display: none;">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Error al cargar los artículos</h3>
+                    <p id="errorMessage">Hubo un problema al conectar con el servidor. Por favor, intenta nuevamente.</p>
+                    <button class="btn btn-secondary" id="retryBtn">Reintentar</button>
+                </div>
+            </section>
+
+            <!-- Comments Section -->
+            <section class="comments-section">
+                <h2>Comentarios de la Comunidad</h2>
+
+                <!-- Add Comment Form -->
+                <div class="comment-form-container">
+                    <form id="commentForm" class="comment-form">
+                        <input
+                            type="text"
+                            id="commentInput"
+                            placeholder="Comparte tu opinión sobre la naturaleza..."
+                            required
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="btn btn-primary">Publicar</button>
+                    </form>
+                </div>
+
+                <!-- Comments List -->
+                <div id="commentsList" class="comments-list">
+                    <!-- Comments will be added here -->
+                </div>
+
+                <!-- Undo Toast -->
+                <div id="undoToast" class="undo-toast" style="display: none;">
+                    <span id="undoMessage">Acción realizada</span>
+                    <button id="undoBtn" class="btn-undo">Deshacer</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Micro-prototipo de Estados de Carga - PE-2.2</p>
+            <p>Demostración de Skeleton Loaders, Optimistic UI, Estados Vacíos y Manejo de Errores</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
